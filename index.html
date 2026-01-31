@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Clara Eloah</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #fdecef, #f8f9ff);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #444;
+    }
+
+    /* CORAÇÕES NO FUNDO */
+    .hearts {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      color: rgba(226, 85, 123, 0.35);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* CARD */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: white;
+      max-width: 600px;
+      padding: 40px;
+      border-radius: 22px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+      text-align: center;
+    }
+
+    h1 {
+      color: #e2557b;
+      margin-bottom: 10px;
+    }
+
+    .counter {
+      font-size: 18px;
+      margin: 20px 0;
+      color: #666;
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      margin-top: 18px;
+    }
+
+    .final-heart {
+      font-size: 30px;
+      margin-top: 25px;
+      color: #e2557b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CORAÇÕES -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- CARTA -->
+  <div class="card">
+    <h1>Clara Eloah</h1>
+
+    <div class="counter" id="counter"></div>
+
+    <p>
+      Desde o dia <strong>21 de julho de 2025</strong>, minha vida ganhou um
+      significado diferente. Não foi só o tempo que passou, foi tudo que eu
+      senti, aprendi e vivi ao seu lado.
+    </p>
+
+    <p>
+      Você é meu pensamento tranquilo no meio do caos, meu sorriso fácil,
+      meu lugar seguro. Amar você é algo simples e imenso ao mesmo tempo.
+    </p>
+
+    <p>
+      Eu não sei o que o futuro guarda, mas sei que quero continuar contando
+      os dias com você, um por um, sempre ao seu lado.
+    </p>
+
+    <p><strong>Eu te amo.</strong></p>
+
+    <div class="final-heart">❤️</div>
+  </div>
+
+  <script>
+    // CONTADOR DE DIAS
+    const startDate = new Date("2025-07-21T00:00:00");
+    const counter = document.getElementById("counter");
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      counter.innerHTML = `Estamos juntos há <strong>${days}</strong> dias 💕`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // GERADOR DE CORAÇÕES
+    const heartsContainer = document.getElementById("hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+      heart.style.fontSize = (14 + Math.random() * 20) + "px";
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
